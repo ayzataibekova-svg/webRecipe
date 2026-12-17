@@ -1,35 +1,140 @@
-<CodeBlock language="html" editable>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recipe App</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RecipeBook</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-<div class="app">
-    <h1>Recipe App</h1>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                Recipe<span>Book.</span>
+            </a>
+        </div>
+    </header>
 
-<div class="search-bar">
-      <input
-        type="text"
-        id="search-input"
-        placeholder="Search recipes (e.g. chicken, pasta)..."
-      >
 
-<button id="search-btn">Search</button>
-      <button id="random-btn" class="secondary">Random</button>
-    </div>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-container">
 
-<p id="status" class="status"></p>
-    <p id="error" class="error hidden"></p>
+            <p class="hero-label">COOK SOMETHING AMAZING</p>
 
-<div id="recipes" class="recipes"></div>
-  </div>
+            <h1>
+                Discover Your<br>
+                Next Favorite Recipe
+            </h1>
 
-<script src="script.js"></script>
+            <p class="hero-description">
+                Find delicious recipes and make every meal special.
+            </p>
+
+            <button id="random-btn" class="random-btn">
+                Random Recipe
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+
+        <!-- EXPLORE SECTION -->
+        <section class="explore-section">
+
+            <div class="section-heading">
+                <h2>Explore Recipes</h2>
+                <p>Find the perfect meal for today.</p>
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="search-section">
+
+                <div class="search-bar">
+
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="Search Recipes..."
+                    >
+
+                    <button id="search-btn">
+                        Search
+                    </button>
+
+                </div>
+
+                <div class="category-filter">
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                        <option value="chicken">Chicken</option>
+                        <option value="seafood">Seafood</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="dessert">Desserts</option>
+                        <option value="pasta">Pasta</option>
+                    </select>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECIPES -->
+        <section class="recipes-section">
+
+            <p id="status" class="status"></p>
+
+            <p id="error" class="error hidden"></p>
+
+            <div id="recipes" class="recipes"></div>
+
+        </section>
+
+
+        <!-- FAVORITES -->
+        <section class="favorites-section">
+
+            <h2>My Favorites <span>❤️</span></h2>
+
+            <p class="favorites-empty">
+                No favorite recipes yet.
+            </p>
+
+            <div id="favorites" class="favorites-grid"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p class="footer-title">RecipeBook.</p>
+
+        <p>Made with love for food lovers.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
 </body>
 </html>
-</CodeBlock>
