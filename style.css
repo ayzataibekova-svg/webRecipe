@@ -158,3 +158,12 @@ h1 {
   display: block;
   margin-bottom: 3px;
 }
+
+.recipe-ingredients ul {
+  padding-left: 18px;
+  margin-top: 4px;
+}
+
+.recipe-ingredients li {
+  margin-bottom: 3px;
+}
