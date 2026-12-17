@@ -1,71 +1,35 @@
-
+<CodeBlock language="html" editable>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>RecipeBook</title>
-<link rel="stylesheet" href="style.css">
-<link rel="icon" type="image/png" href="lol.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe App</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <h2>Recipe<span>Book.</span></h2>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#recipes">Recipes</a>
-        <a href="#favorites">Favorites</a>
-    </nav>
-</header>
+<div class="app">
+    <h1>Recipe App</h1>
 
-<section class="hero" id="home">
-    <div>
-        <p class="small">COOK SOMETHING AMAZING</p>
-        <h1>Discover Your<br>Next Favorite Recipe</h1>
-        <p>Find delicious recipes and make every meal special.</p>
+<div class="search-bar">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search recipes (e.g. chicken, pasta)..."
+      >
 
-        <button id="randomBtn">Random Recipe</button>
-    </div>
-</section>
-
-<section class="container" id="recipes">
-
-    <h2>Explore Recipes</h2>
-    <p>Find the perfect meal for today.</p>
-
-    <div class="search">
-        <input type="text" id="searchInput"
-        placeholder="Search recipes...">
-        <button id="searchBtn">Search</button>
+<button id="search-btn">Search</button>
+      <button id="random-btn" class="secondary">Random</button>
     </div>
 
-    <select id="category">
-        <option value="">All Categories</option>
-    </select>
+<p id="status" class="status"></p>
+    <p id="error" class="error hidden"></p>
 
-    <div id="loading">Loading recipes...</div>
-    <div class="recipes" id="recipeList"></div>
-
-</section>
-
-<section class="container" id="favorites">
-    <h2>My Favorites ❤️</h2>
-    <div class="recipes" id="favoriteList"></div>
-</section>
-
-<div id="modal" class="modal">
-    <div class="modal-content">
-        <button id="closeBtn">✕</button>
-        <div id="recipeDetails"></div>
-    </div>
-</div>
-
-<footer>
-    <h2>RecipeBook.</h2>
-    <p>Made with love for food lovers.</p>
-</footer>
+<div id="recipes" class="recipes"></div>
+  </div>
 
 <script src="script.js"></script>
 </body>
 </html>
+</CodeBlock>
