@@ -1,10 +1,10 @@
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: system-ui, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
-
 
 body {
   min-height: 100vh;
@@ -19,7 +19,7 @@ body {
 .app {
   background: #020617;
   border-radius: 16px;
-  padding: 24px;
+  padding: 24px 24px 28px;
   width: 900px;
   max-width: 100%;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
@@ -51,6 +51,7 @@ h1 {
 .search-bar input:focus {
   border-color: #38bdf8;
   outline: none;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5);
 }
 
 .search-bar button {
@@ -93,7 +94,7 @@ h1 {
   margin-bottom: 8px;
   padding: 6px 8px;
   border-radius: 8px;
-  border: 1px solid #f87171;
+  border: 1px solid rgba(248, 113, 113, 0.8);
   background: rgba(248, 113, 113, 0.1);
   color: #fecaca;
 }
@@ -125,11 +126,12 @@ h1 {
 }
 
 .recipe-body {
-  padding: 10px 12px;
+  padding: 10px 12px 12px;
 }
 
 .recipe-title {
   font-size: 16px;
+  font-weight: 600;
   margin-bottom: 4px;
 }
 
