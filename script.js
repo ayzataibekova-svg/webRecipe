@@ -1,177 +1,334 @@
 
-// TheMealDB API
 const SEARCH_URL = "https://www.themealdb.com/api/json/v1/1/search.php?s=";
 const RANDOM_URL = "https://www.themealdb.com/api/json/v1/1/random.php";
 
-const searchInput = document.getElementById("search-input");
-const searchBtn = document.getElementById("search-btn");
-const randomBtn = document.getElementById("random-btn");
-const recipesContainer = document.getElementById("recipes");
-const statusEl = document.getElementById("status");
-const errorEl = document.getElementById("error");
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const randomBtn = document.getElementById("randomBtn");
+const recipeList = document.getElementById("recipeList");
+const favoriteList = document.getElementById("favoriteList");
+const loading = document.getElementById("loading");
+const category = document.getElementById("category");
+const modal = document.getElementById("modal");
+const recipeDetails = document.getElementById("recipeDetails");
+const closeBtn = document.getElementById("closeBtn");
 
-// show error
-function showError(message) {
-  errorEl.textContent = message;
-  errorEl.classList.remove("hidden");
-}
+let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+let allMeals = [];
 
-// clear error
-function clearError() {
-  errorEl.textContent = "";
-  errorEl.classList.add("hidden");
-}
-
-// get ingredients list
 function getIngredients(meal) {
-  const ingredients = [];
+    const ingredients = [];
 
-  for (let i = 1; i <= 20; i++) {
-    const ing = meal["strIngredient" + i];
-    const measure = meal["strMeasure" + i];
+    for (let i = 1; i <= 20; i++) {
+        const ingredient = meal["strIngredient" + i];
+        const measure = meal["strMeasure" + i];
 
-    if (ing && ing.trim() !== "") {
-      ingredients.push(ing + " — " + measure);
+        if (ingredient && ingredient.trim()) {
+            ingredients.push(
+                `${measure || ""} ${ingredient}`.trim()
+            );
+        }
     }
-  }
 
-  return ingredients;
+    return ingredients;
 }
 
-// render recipes
+function saveFavorites() {
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+}
+
+function showLoading(message) {
+    loading.textContent = message;
+    loading.style.display = "block";
+}
+
+function hideLoading() {
+    loading.style.display = "none";
+}
+
 function renderRecipes(meals) {
-  recipesContainer.innerHTML = "";
+    recipeList.innerHTML = "";
 
-  if (!meals || meals.length === 0) {
-    statusEl.textContent = "No recipes found. Try another keyword.";
-    return;
-  }
+    if (!meals || meals.length === 0) {
+        recipeList.innerHTML = "<p>No recipes found.</p>";
+        return;
+    }
 
-  statusEl.textContent = "Found recipes: " + meals.length;
+    allMeals = meals;
 
-  meals.forEach(function(meal) {
-    const card = document.createElement("div");
-    card.className = "recipe-card";
+    meals.forEach(meal => {
+        const isFavorite = favorites.some(
+            item => item.idMeal === meal.idMeal
+        );
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const img = document.createElement("img");
+        img.src = meal.strMealThumb;
+        img.alt = meal.strMeal;
+
+        const title = document.createElement("h3");
+        title.textContent = meal.strMeal;
+
+        const info = document.createElement("p");
+        info.textContent = meal.strCategory || "Recipe";
+        info.style.padding = "0 15px 15px";
+
+        const favoriteBtn = document.createElement("button");
+        favoriteBtn.textContent = isFavorite ? "❤️" : "♡";
+        favoriteBtn.style.marginRight = "5px";
+
+        favoriteBtn.addEventListener("click", () => {
+            toggleFavorite(meal);
+            renderRecipes(allMeals);
+        });
+
+        const detailsBtn = document.createElement("button");
+        detailsBtn.textContent = "View Recipe";
+
+        detailsBtn.addEventListener("click", () => {
+            showRecipe(meal);
+        });
+
+        card.appendChild(img);
+        card.appendChild(title);
+        card.appendChild(info);
+        card.appendChild(favoriteBtn);
+        card.appendChild(detailsBtn);
+
+        recipeList.appendChild(card);
+    });
+}
+
+function toggleFavorite(meal) {
+    const exists = favorites.some(
+        item => item.idMeal === meal.idMeal
+    );
+
+    if (exists) {
+        favorites = favorites.filter(
+            item => item.idMeal !== meal.idMeal
+        );
+    } else {
+        favorites.push(meal);
+    }
+
+    saveFavorites();
+    renderFavorites();
+}
+
+function renderFavorites() {
+    favoriteList.innerHTML = "";
+
+    if (favorites.length === 0) {
+        favoriteList.innerHTML =
+            "<p>No favorite recipes yet. ❤️</p>";
+        return;
+    }
+
+    favorites.forEach(meal => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const img = document.createElement("img");
+        img.src = meal.strMealThumb;
+        img.alt = meal.strMeal;
+
+        const title = document.createElement("h3");
+        title.textContent = meal.strMeal;
+
+        const detailsBtn = document.createElement("button");
+        detailsBtn.textContent = "View Recipe";
+
+        detailsBtn.addEventListener("click", () => {
+            showRecipe(meal);
+        });
+
+        const removeBtn = document.createElement("button");
+        removeBtn.textContent = "Remove ❤️";
+        removeBtn.style.background = "#bd8152";
+
+        removeBtn.addEventListener("click", () => {
+            toggleFavorite(meal);
+            renderRecipes(allMeals);
+        });
+
+        card.appendChild(img);
+        card.appendChild(title);
+        card.appendChild(detailsBtn);
+        card.appendChild(removeBtn);
+
+        favoriteList.appendChild(card);
+    });
+}
+
+function showRecipe(meal) {
+    recipeDetails.innerHTML = "";
+
+    const title = document.createElement("h2");
+    title.textContent = meal.strMeal;
 
     const img = document.createElement("img");
     img.src = meal.strMealThumb;
     img.alt = meal.strMeal;
 
-    const body = document.createElement("div");
-    body.className = "recipe-body";
+    const info = document.createElement("p");
+    info.textContent =
+        `Category: ${meal.strCategory || "Unknown"} | Area: ${meal.strArea || "Unknown"}`;
 
-    const title = document.createElement("h2");
-    title.className = "recipe-title";
-    title.textContent = meal.strMeal;
-
-    const category = document.createElement("div");
-    category.className = "recipe-category";
-    category.textContent = "Category: " + meal.strCategory +
-                           " • Area: " + meal.strArea;
-
-    const instructions = document.createElement("p");
-    instructions.className = "recipe-instructions";
-    instructions.textContent = meal.strInstructions;
-
-    const ingredientsEl = document.createElement("div");
-    ingredientsEl.className = "recipe-ingredients";
-
-    const ingredientsTitle = document.createElement("strong");
-    ingredientsTitle.textContent = "Ingredients:";
+    const ingredientsTitle = document.createElement("h3");
+    ingredientsTitle.textContent = "Ingredients";
 
     const ul = document.createElement("ul");
-    const ingredients = getIngredients(meal);
 
-    ingredients.forEach(function(item) {
-      const li = document.createElement("li");
-      li.textContent = item;
-      ul.appendChild(li);
+    getIngredients(meal).forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        ul.appendChild(li);
     });
 
-    ingredientsEl.appendChild(ingredientsTitle);
-    ingredientsEl.appendChild(ul);
+    const instructionsTitle = document.createElement("h3");
+    instructionsTitle.textContent = "Instructions";
 
-    body.appendChild(title);
-    body.appendChild(category);
-    body.appendChild(instructions);
-    body.appendChild(ingredientsEl);
+    const instructions = document.createElement("p");
+    instructions.textContent = meal.strInstructions || "No instructions available.";
 
-    card.appendChild(img);
-    card.appendChild(body);
+    const favoriteBtn = document.createElement("button");
+    favoriteBtn.textContent = favorites.some(
+        item => item.idMeal === meal.idMeal
+    ) ? "Remove from Favorites ❤️" : "Add to Favorites ♡";
 
-    recipesContainer.appendChild(card);
-  });
+    favoriteBtn.addEventListener("click", () => {
+        toggleFavorite(meal);
+        favoriteBtn.textContent = favorites.some(
+            item => item.idMeal === meal.idMeal
+        ) ? "Remove from Favorites ❤️" : "Add to Favorites ♡";
+    });
+
+    recipeDetails.appendChild(title);
+    recipeDetails.appendChild(img);
+    recipeDetails.appendChild(info);
+    recipeDetails.appendChild(ingredientsTitle);
+    recipeDetails.appendChild(ul);
+    recipeDetails.appendChild(instructionsTitle);
+    recipeDetails.appendChild(instructions);
+    recipeDetails.appendChild(favoriteBtn);
+
+    modal.style.display = "flex";
 }
 
-// search recipes
 async function searchRecipes(query) {
-  clearError();
-  statusEl.textContent = "Searching recipes...";
-  recipesContainer.innerHTML = "";
+    showLoading("Searching recipes...");
+    recipeList.innerHTML = "";
 
-  try {
-    const res = await fetch(SEARCH_URL + encodeURIComponent(query));
+    try {
+        const response = await fetch(
+            SEARCH_URL + encodeURIComponent(query)
+        );
 
-    if (!res.ok) {
-      throw new Error("Network error: " + res.status);
+        if (!response.ok) {
+            throw new Error("Network error");
+        }
+
+        const data = await response.json();
+
+        renderRecipes(data.meals);
+    } catch (error) {
+        recipeList.innerHTML =
+            "<p>Failed to load recipes. Please try again.</p>";
+    } finally {
+        hideLoading();
     }
-
-    const data = await res.json();
-    renderRecipes(data.meals);
-
-  } catch (err) {
-    console.log(err);
-    showError("Failed to load recipes. Please try again later.");
-    statusEl.textContent = "";
-  }
 }
 
-// random recipe
-async function getRandomRecipe() {
-  clearError();
-  statusEl.textContent = "Loading random recipe...";
-  recipesContainer.innerHTML = "";
+async function loadRandomRecipe() {
+    showLoading("Loading random recipe...");
 
-  try {
-    const res = await fetch(RANDOM_URL);
+    try {
+        const response = await fetch(RANDOM_URL);
 
-    if (!res.ok) {
-      throw new Error("Network error: " + res.status);
+        if (!response.ok) {
+            throw new Error("Network error");
+        }
+
+        const data = await response.json();
+
+        renderRecipes(data.meals);
+
+        if (data.meals) {
+            showRecipe(data.meals[0]);
+        }
+    } catch (error) {
+        recipeList.innerHTML =
+            "<p>Failed to load random recipe.</p>";
+    } finally {
+        hideLoading();
     }
-
-    const data = await res.json();
-    renderRecipes(data.meals);
-
-  } catch (err) {
-    console.log(err);
-    showError("Failed to load a random recipe.");
-    statusEl.textContent = "";
-  }
 }
 
-// search button
-searchBtn.addEventListener("click", function() {
-  const query = searchInput.value.trim();
+searchBtn.addEventListener("click", () => {
+    const query = searchInput.value.trim();
 
-  if (query === "") {
-    showError("Please enter a search term, e.g. chicken.");
-    return;
-  }
-
-  searchRecipes(query);
+    if (query) {
+        searchRecipes(query);
+    } else {
+        searchInput.focus();
+    }
 });
 
-// random button
-randomBtn.addEventListener("click", function() {
-  getRandomRecipe();
+searchInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        searchBtn.click();
+    }
 });
 
-// press Enter to search
-searchInput.addEventListener("keydown", function(e) {
-  if (e.key === "Enter") {
-    searchBtn.click();
-  }
+randomBtn.addEventListener("click", loadRandomRecipe);
+
+closeBtn.addEventListener("click", () => {
+    modal.style.display = "none";
 });
 
-// default recipes
+modal.addEventListener("click", event => {
+    if (event.target === modal) {
+        modal.style.display = "none";
+    }
+});
+
+category.addEventListener("change", () => {
+    const selected = category.value;
+
+    if (!selected) {
+        renderRecipes(allMeals);
+        return;
+    }
+
+    const filtered = allMeals.filter(
+        meal => meal.strCategory === selected
+    );
+
+    renderRecipes(filtered);
+});
+
+async function loadCategories() {
+    try {
+        const response = await fetch(
+            "https://www.themealdb.com/api/json/v1/1/categories.php"
+        );
+
+        const data = await response.json();
+
+        data.categories.forEach(item => {
+            const option = document.createElement("option");
+            option.value = item.strCategory;
+            option.textContent = item.strCategory;
+            category.appendChild(option);
+        });
+    } catch (error) {
+        console.log("Categories could not be loaded.");
+    }
+}
+
+renderFavorites();
+loadCategories();
 searchRecipes("chicken");
