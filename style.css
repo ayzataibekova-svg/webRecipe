@@ -226,6 +226,49 @@ footer p{
     }
 }
 
+.card p{
+    color:#777;
+}
+
+.card button{
+    margin:0 5px 18px 15px;
+}
+
+.card button+button{
+    margin-left:0;
+}
+
+.card img{
+    display:block;
+}
+
+#loading{
+    color:#bd8152;
+    font-weight:bold;
+}
+
+#recipeDetails p{
+    line-height:1.7;
+    margin-bottom:15px;
+}
+
+#recipeDetails ul{
+    padding-left:25px;
+}
+
+#recipeDetails li{
+    color:#555;
+}
+
+#recipeDetails button{
+    margin-top:20px;
+}
+
+#favoriteList:empty{
+    display:none;
+}
+
+
 @media(max-width:480px){
     .recipes{
         grid-template-columns:1fr;
