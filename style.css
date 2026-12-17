@@ -1,77 +1,233 @@
-/* HEADER */
-.header {
-    width: 100%;
-    height: 44px;
-    background: #fff;
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+    scroll-behavior:smooth;
 }
 
-.header-container {
-    max-width: 688px;
-    height: 100%;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
+body{
+    background:#f8f7f2;
+    color:#263b2d;
 }
 
-.logo {
-    text-decoration: none;
-    font-size: 19px;
-    font-weight: 800;
-    color: #080808;
-    letter-spacing: -0.7px;
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 8%;
+    background:white;
 }
 
-.logo span {
-    color: #ff777d;
+header h2 span{
+    color:#d58b52;
 }
 
-/* HERO */
-.hero {
-    width: 100%;
-    min-height: 342px;
-    border-radius: 12px;
-    background: linear-gradient(160deg,#ffe0e1 0%,#fff3ed 48%,#ddffdf 100%);
-    display: flex;
-    align-items: center;
+nav{
+    display:flex;
+    gap:30px;
 }
 
-.hero-container {
-    width: 100%;
-    max-width: 688px;
-    margin: 0 auto;
-    padding: 45px 0;
+nav a{
+    text-decoration:none;
+    color:#263b2d;
 }
 
-.hero-label {
-    font-size: 17px;
-    font-weight: 800;
-    margin-bottom: 7px;
+nav a:hover{
+    color:#d58b52;
 }
 
-.hero h1 {
-    font-size: 44px;
-    line-height: 1.24;
-    font-weight: 800;
-    letter-spacing: -1.5px;
+.hero{
+    min-height:420px;
+    display:flex;
+    align-items:center;
+    padding:60px 10%;
+    background:linear-gradient(90deg,#e5eadb,#f5e8d8);
 }
 
-.hero-description {
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 17px;
+.hero h1{
+    font-size:48px;
+    margin:15px 0;
 }
 
-.random-btn {
-    background: #ffa6a9;
-    color: #fff;
-    border-radius: 18px;
-    padding: 11px 17px;
-    font-size: 14px;
-    font-weight: 700;
-    transition: 0.25s;
+.hero p{
+    margin-bottom:20px;
 }
 
-.random-btn:hover {
-    background: #ff858b;
-    transform: translateY(-2px);
+.small{
+    letter-spacing:3px;
+    color:#bd8152;
+    font-size:13px;
+}
+
+button{
+    background:#355b42;
+    color:white;
+    border:none;
+    padding:13px 24px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#d58b52;
+}
+
+.container{
+    padding:65px 8%;
+}
+
+.container h2{
+    font-size:30px;
+    margin-bottom:12px;
+}
+
+.container>p{
+    color:#777;
+    margin-bottom:25px;
+}
+
+.search{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+input,select{
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    outline:none;
+}
+
+input{
+    width:300px;
+}
+
+select{
+    width:200px;
+    margin-bottom:30px;
+}
+
+.recipes{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 4px 15px #00000010;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:210px;
+    object-fit:cover;
+}
+
+.card h3{
+    padding:15px;
+}
+
+.card button{
+    margin:0 15px 18px;
+}
+
+#loading{
+    margin:20px 0;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#0009;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    z-index:10;
+}
+
+.modal-content{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    max-width:600px;
+    width:100%;
+    max-height:85vh;
+    overflow:auto;
+}
+
+.modal-content img{
+    width:100%;
+    border-radius:10px;
+    margin:15px 0;
+}
+
+#closeBtn{
+    display:block;
+    margin-left:auto;
+    padding:8px 13px;
+}
+
+.modal-content h2,
+.modal-content h3{
+    margin:15px 0;
+}
+
+.modal-content li{
+    margin:8px 0;
+}
+
+footer{
+    background:#263b2d;
+    color:white;
+    text-align:center;
+    padding:35px;
+}
+
+footer p{
+    margin-top:10px;
+}
+
+@media(max-width:750px){
+    header{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav{
+        gap:15px;
+    }
+
+    .hero h1{
+        font-size:35px;
+    }
+
+    .recipes{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .search{
+        flex-direction:column;
+    }
+
+    input,select{
+        width:100%;
+    }
+}
+
+@media(max-width:480px){
+    .recipes{
+        grid-template-columns:1fr;
+    }
 }
